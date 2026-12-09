@@ -72,6 +72,17 @@ export const LOCAL_BLOG_POSTS = [
     readTime: '12 min',
     category: 'Local LLM comparison',
   },
+  {
+    id: 'qwen4-35b-a3b-evaluation',
+    title: 'Qwen4-35B-A3B on an 8 GB Laptop: Exhaustive Evaluation, 11 Prompt Tests, llama.cpp vs LM Studio Stress Sweep, and Two Agentic Sessions',
+    subtitle: 'Every detail from a two-day evaluation of the 256-expert MoE local model: 11 prompt tests with exact per-token metrics, a full llama.cpp vs LM Studio stress sweep across context lengths, temperatures, threads, and KV cache placement, recommended settings for both backends, and complete agentic sessions building a Neon Racer car game and a LUMINA animated portfolio.',
+    date: '2026-12-09',
+    tags: ['Local LLM', 'Qwen4', 'Mixture of Experts', 'llama.cpp', 'LM Studio', 'Evaluation', 'Stress Testing', 'Agentic Coding'],
+    coverImage: `${BASE}blog/qwen4_35b/cover.png`,
+    coverImageAlt: 'Cover illustration for the Qwen4-35B-A3B evaluation: a matte-black gaming laptop on a dark desk with a terminal benchmark dashboard, and a translucent silicon chip etched with a mixture-of-experts routing diagram glowing cyan.',
+    readTime: '28 min',
+    category: 'Local model evaluation',
+  },
 ]
 
 export const BLOG_IMAGES = {
@@ -115,6 +126,9 @@ export const BLOG_IMAGES = {
   qwen38_cover: `${BASE}blog/qwen38_27b/cover.png`,
   qwen38_hardware: `${BASE}blog/qwen38_27b/hardware.png`,
   qwen38_tasks: `${BASE}blog/qwen38_27b/tasks.png`,
+
+  qwen4_35b_cover: `${BASE}blog/qwen4_35b/cover.png`,
+  qwen4_35b_lmstudio_settings: `${BASE}blog/qwen4_35b/lmstudio-settings.png`,
 }
 
 export const BLOG_VIDEO = {
