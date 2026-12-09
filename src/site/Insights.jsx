@@ -5,7 +5,9 @@ import { SectionHead } from './primitives'
 import { BuildFrame, ImageFrame } from './build/BuildFrame'
 
 export default function Insights() {
-  const posts = LOCAL_BLOG_POSTS.slice(0, 2)
+  const posts = [...LOCAL_BLOG_POSTS]
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+    .slice(0, 2)
   return (
     <section className="st-section" id="insights">
       <div className="st-wrap">
