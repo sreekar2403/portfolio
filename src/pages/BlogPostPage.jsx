@@ -12,6 +12,7 @@ import NemotronBlogContent from './NemotronBlogContent'
 import Ornith15BlogContent from './Ornith15BlogContent'
 import Qwen38BlogContent from './Qwen38BlogContent'
 import Inkling2MiniBlogContent from './Inkling2MiniBlogContent'
+import Qwen4BlogContent from './Qwen4BlogContent'
 
 /* ─── Lightbox ─── */
 function Lightbox({ images, currentIndex, onClose, onPrev, onNext }) {
@@ -620,6 +621,7 @@ export default function BlogPostPage() {
   const isOrnith15Post = resolvedSlug === 'ornith-1.5-local-audit'
   const isQwen38Post = resolvedSlug === 'qwen38-27b-local'
   const isInkling2MiniPost = resolvedSlug === 'inkling-2-mini-real-world-evaluation'
+  const isQwen4Post = resolvedSlug === 'qwen4-35b-a3b-evaluation'
 
   // All clickable images for lightbox
   const allImages = useMemo(() => [
@@ -720,6 +722,8 @@ export default function BlogPostPage() {
           <Qwen38BlogContent />
         ) : isInkling2MiniPost ? (
           <Inkling2MiniBlogContent />
+        ) : isQwen4Post ? (
+          <Qwen4BlogContent />
         ) : (
           <QwenVsNemotronContent onImageClick={openLightbox} />
         )}
