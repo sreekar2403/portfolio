@@ -73,6 +73,17 @@ export const LOCAL_BLOG_POSTS = [
     category: 'Local LLM comparison',
   },
   {
+    id: 'nemotron-3.5-bolt-q8-vs-bf16',
+    title: 'Nemotron 3.5 Bolt E4B: Q8 vs BF16 on an 8 GB Laptop, 11 Prompt Tests, llama.cpp vs LM Studio Stress Sweep',
+    subtitle: 'Every detail from a two-day evaluation of the 7.5B dense model in two quantizations: 11 prompt tests with exact per-token metrics for both Q8 and BF16, a full llama.cpp vs LM Studio stress sweep across context lengths, temperatures, thread counts, and KV cache placement, recommended settings for both backends, and why Q8 is the only practical choice on 8 GB VRAM.',
+    date: '2026-12-10',
+    tags: ['Local LLM', 'NVIDIA', 'Nemotron', 'Quantization', 'llama.cpp', 'LM Studio', 'Evaluation', 'Stress Testing'],
+    coverImage: `${BASE}blog/nemotron_bolt/cover.png`,
+    coverImageAlt: 'Cover illustration for the Nemotron 3.5 Bolt E4B evaluation: a split comparison of Q8 and BF16 quantizations on a dark tech background',
+    readTime: '25 min',
+    category: 'Local model evaluation',
+  },
+  {
     id: 'qwen4-35b-a3b-evaluation',
     title: 'Qwen4-35B-A3B on an 8 GB Laptop: Exhaustive Evaluation, 11 Prompt Tests, llama.cpp vs LM Studio Stress Sweep, and Two Agentic Sessions',
     subtitle: 'Every detail from a two-day evaluation of the 256-expert MoE local model: 11 prompt tests with exact per-token metrics, a full llama.cpp vs LM Studio stress sweep across context lengths, temperatures, threads, and KV cache placement, recommended settings for both backends, and complete agentic sessions building a Neon Racer car game and a LUMINA animated portfolio.',
@@ -129,6 +140,8 @@ export const BLOG_IMAGES = {
 
   qwen4_35b_cover: `${BASE}blog/qwen4_35b/cover.png`,
   qwen4_35b_lmstudio_settings: `${BASE}blog/qwen4_35b/lmstudio-settings.png`,
+
+  nemotron_bolt_cover: `${BASE}blog/nemotron_bolt/cover.png`,
 }
 
 export const BLOG_VIDEO = {
