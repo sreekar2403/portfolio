@@ -32,7 +32,7 @@ export default function Navbar() {
       <header className="st-topbar">
         <div className="st-topbar-inner">
           <a href="/portfolio/" className="st-brand" onClick={(e) => { e.preventDefault(); go('#top') }}>
-            <img src="/portfolio/title_icon.svg" alt="" width="24" height="24" />
+            <img src="/portfolio/title_icon.png" alt="" width="24" height="24" />
             PVSM Sreekar
           </a>
 
@@ -78,7 +78,7 @@ export default function Navbar() {
           >
             <div className="st-overlay-top">
               <span className="st-brand" style={{ pointerEvents: 'none' }}>
-                <img src="/portfolio/title_icon.svg" alt="" width="24" height="24" />
+                <img src="/portfolio/title_icon.png" alt="" width="24" height="24" />
                 PVSM Sreekar
               </span>
               <button className="st-menu-btn" onClick={() => setOpen(false)} aria-label="Close menu">
