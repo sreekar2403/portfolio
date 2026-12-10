@@ -9,6 +9,7 @@ import { ImageFrame } from '../site/build/BuildFrame'
 import BonsaiBlogContent from './BonsaiBlogContent'
 import OrnithBlogContent from './OrnithBlogContent'
 import NemotronBlogContent from './NemotronBlogContent'
+import NemotronBoltBlogContent from './NemotronBoltBlogContent'
 import Ornith15BlogContent from './Ornith15BlogContent'
 import Qwen38BlogContent from './Qwen38BlogContent'
 import Inkling2MiniBlogContent from './Inkling2MiniBlogContent'
@@ -622,6 +623,7 @@ export default function BlogPostPage() {
   const isQwen38Post = resolvedSlug === 'qwen38-27b-local'
   const isInkling2MiniPost = resolvedSlug === 'inkling-2-mini-real-world-evaluation'
   const isQwen4Post = resolvedSlug === 'qwen4-35b-a3b-evaluation'
+  const isNemotronBoltPost = resolvedSlug === 'nemotron-3.5-bolt-q8-vs-bf16'
 
   // All clickable images for lightbox
   const allImages = useMemo(() => [
@@ -724,6 +726,8 @@ export default function BlogPostPage() {
           <Inkling2MiniBlogContent />
         ) : isQwen4Post ? (
           <Qwen4BlogContent />
+        ) : isNemotronBoltPost ? (
+          <NemotronBoltBlogContent />
         ) : (
           <QwenVsNemotronContent onImageClick={openLightbox} />
         )}
