@@ -94,6 +94,28 @@ export const LOCAL_BLOG_POSTS = [
     readTime: '28 min',
     category: 'Local model evaluation',
   },
+  {
+    id: 'minicpm5-15b-a2.5b-evaluation',
+    title: 'MiniCPM5-15B-A2.5B on an 8 GB Laptop: Fast MoE Inference, but the Thinking Tax Is Real',
+    subtitle: 'A 15B-parameter mixture-of-experts model that activates 2.5B per token, running Q4_K_M on an RTX 4060 Laptop GPU. 11 prompt tests, a full llama.cpp stress sweep, and the surprising finding that the model can spend 100% of its completion budget on thinking before writing any code.',
+    date: '2026-12-16',
+    tags: ['Local LLM', 'MiniCPM', 'Mixture of Experts', 'OpenBMB', 'llama.cpp', 'LM Studio', 'Evaluation', 'Stress Testing'],
+    coverImage: `${BASE}blog/minicpm_15b/cover.png`,
+    coverImageAlt: 'Cover illustration for the MiniCPM5-15B-A2.5B evaluation: a 15B MoE model running on an 8 GB laptop GPU, with thinking-token metrics and stress sweep results',
+    readTime: '22 min',
+    category: 'Local model evaluation',
+  },
+  {
+    id: 'minicpm-vs-nemotron-bolt',
+    title: 'MiniCPM5-15B-A2.5B vs Nemotron 3.5 Bolt E4B: MoE Speed vs Dense Practicality on 8 GB VRAM',
+    subtitle: 'A head-to-head comparison of OpenBMB MiniCPM5-15B-A2.5B (Q4_K_M) and NVIDIA Nemotron 3.5 Bolt E4B (Q8_K_XL) on the same RTX 4060 Laptop GPU: 11 prompt tests, thinking-token behavior, context-length sweep, VRAM footprint, and which model to pick for coding vs Q&A.',
+    date: '2026-12-17',
+    tags: ['Local LLM', 'MiniCPM', 'Nemotron', 'Mixture of Experts', 'Comparison', 'llama.cpp', 'LM Studio', 'Evaluation'],
+    coverImage: `${BASE}blog/minicpm_vs_nemotron/cover.png`,
+    coverImageAlt: 'Cover illustration for the MiniCPM vs Nemotron Bolt comparison: two models side by side on a dark tech background with speed and VRAM metrics',
+    readTime: '18 min',
+    category: 'Local model comparison',
+  },
 ]
 
 export const BLOG_IMAGES = {
