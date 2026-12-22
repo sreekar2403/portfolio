@@ -1,0 +1,20 @@
+@keyframes shimmer{to{background-position:200% center}}
+@keyframes blink{50%{opacity:0}}
+@keyframes wheelBounce{0%,100%{transform:translateY(0);opacity:1}50%{transform:translateY(12px);opacity:.4}}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drawIcon{to{stroke-dashoffset:0}}
+@keyframes pulseOnce{0%{transform:scale(1)}40%{transform:scale(1.45)}100%{transform:scale(1)}}
+@keyframes rippleAnim{to{transform:scale(4);opacity:0}}
+@keyframes slideDown{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@keyframes loaderPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.06);opacity:.8}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.hero-content>*{animation:fadeUp .8s var(--ease) both}
+.hero-content>*:nth-child(2){animation-delay:.15s}.hero-content>*:nth-child(3){animation-delay:.3s}
+.hero-content>*:nth-child(4){animation-delay:.45s}.hero-content>*:nth-child(5){animation-delay:.6s}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .hero-title{animation:none}.team-photo{animation:none}.reveal-text{clip-path:none!important}
+  .service-card,.project-card{opacity:1!important;transform:none!important}
+  .project-inner{opacity:1!important;transform:none!important}
+}
