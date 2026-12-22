@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;700&display=swap');
+
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+html, body { height:100%; }
+body {
+  background:#0f0f23;
+  background-image: radial-gradient(ellipse at center, #1a1a3a 0%, #0f0f23 70%);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Rajdhani', 'Segoe UI', sans-serif;
+  color:#fff; overflow:hidden; user-select:none;
+}
+
+/* 800x600 desktop, 100vw x 100vh mobile */
+#game-container {
+  position:relative; width:800px; height:600px;
+  max-width:100vw; max-height:100vh;
+  background:#0f0f23; overflow:hidden;
+  box-shadow:0 0 40px rgba(0,255,255,.35), 0 0 80px rgba(255,0,255,.2);
+  border:2px solid #00ffff;
+}
+@media (max-width:800px), (max-height:600px) {
+  #game-container { width:100vw; height:100vh; border:none; }
+}
+#gameCanvas { display:block; width:100%; height:100%; background:#0f0f23; }
+
+/* Screen shake */
+@keyframes shake {
+  0%,100%{transform:translate(0,0)} 10%{transform:translate(-12px,6px)}
+  20%{transform:translate(12px,-8px)} 30%{transform:translate(-10px,-6px)}
+  40%{transform:translate(10px,8px)} 50%{transform:translate(-8px,4px)}
+  60%{transform:translate(8px,-4px)} 70%{transform:translate(-6px,2px)}
+  80%{transform:translate(6px,-2px)} 90%{transform:translate(-3px,1px)}
+}
+#game-container.shake { animation:shake .4s ease-in-out; }
+
+/* HUD */
+#hud {
+  position:absolute; top:0; left:0; right:0; z-index:10;
+  display:flex; justify-content:space-between; align-items:flex-start;
+  padding:12px 16px; pointer-events:none;
+  text-shadow:0 0 8px #00ffff, 0 0 16px #00ffff;
+  font-family:'Orbitron', monospace; font-weight:700;
+}
+#hud.hidden, .hidden { display:none !important; }
+#hud-left, #hud-center, #hud-right { display:flex; flex-direction:column; gap:4px; }
+#hud-center { align-items:center; text-align:center; }
+#hud-right { align-items:flex-end; pointer-events:auto; flex-direction:row; gap:8px; }
+.hud-item { font-size:20px; color:#fff; letter-spacing:1px; }
+.hud-item.small { font-size:13px; color:#00ffff; }
+#hudLives { font-size:20px; text-shadow:none; letter-spacing:3px; }
+.icon-btn {
+  background:rgba(15,15,35,.8); border:2px solid #00ffff; color:#fff;
+  width:42px; height:42px; border-radius:50%; font-size:18px; cursor:pointer;
+  box-shadow:0 0 12px rgba(0,255,255,.6); transition:.2s;
+}
+.icon-btn:hover { background:#00ffff; color:#000; transform:scale(1.1); }
+
+#fpsCounter {
+  position:absolute; top:110px; left:12px; z-index:20;
+  font-family:'Orbitron',monospace; font-size:14px; color:#00ff88;
+  background:rgba(0,0,0,.6); padding:4px 8px; border:1px solid #00ff88;
+}
+#difficultyBadge {
+  position:absolute; top:110px; right:12px; z-index:10;
+  font-family:'Orbitron',monospace; font-size:12px; color:#ff00ff;
+  border:1px solid #ff00ff; padding:4px 10px; background:rgba(0,0,0,.5);
+  text-shadow:0 0 8px #ff00ff;
+}
+
+/* Screens */
+.screen {
+  position:absolute; inset:0; z-index:30;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:14px; text-align:center; padding:20px;
+  background:rgba(15,15,35,.72); backdrop-filter:blur(3px);
+  animation:fadeIn .35s ease;
+}
+@keyframes fadeIn { from{opacity:0; transform:scale(.97)} to{opacity:1; transform:scale(1)} }
+@keyframes neonPulse { 0%,100%{text-shadow:0 0 10px #ff00ff,0 0 30px #ff00ff,0 0 60px #ff00ff} 50%{text-shadow:0 0 10px #00ffff,0 0 30px #00ffff,0 0 60px #00ffff} }
+.neon-title {
+  font-family:'Orbitron',monospace; font-size:72px; font-weight:900; line-height:.95;
+  color:#fff; letter-spacing:6px; animation:neonPulse 2s infinite;
+}
+.neon-title.small { font-size:52px; }
+.neon-title.game-over { color:#ff3355; text-shadow:0 0 15px #ff0033,0 0 40px #ff0033; animation:none; }
+.subtitle { font-family:'Orbitron',monospace; color:#00ffff; letter-spacing:6px; font-size:16px; text-shadow:0 0 12px #00ffff; }
+.high-score-display { font-family:'Orbitron',monospace; color:#ffe600; text-shadow:0 0 10px #ffe600; font-size:18px; }
+.difficulty-selector p { font-family:'Orbitron',monospace; font-size:13px; letter-spacing:3px; color:#aaa; }
+.difficulty-buttons { display:flex; gap:10px; }
+.difficulty-btn {
+  font-family:'Orbitron',monospace; padding:10px 22px; background:transparent;
+  border:2px solid #555; color:#aaa; cursor:pointer; letter-spacing:2px; transition:.2s;
+}
+.difficulty-btn:hover { border-color:#00ffff; color:#fff; }
+.difficulty-btn.active { border-color:#ff00ff; color:#fff; background:rgba(255,0,255,.25); box-shadow:0 0 16px #ff00ff; text-shadow:0 0 8px #ff00ff; }
+
+.neon-btn {
+  font-family:'Orbitron',monospace; font-size:20px; font-weight:700; letter-spacing:2px;
+  padding:14px 38px; color:#000; background:#00ffff; border:none; cursor:pointer;
+  box-shadow:0 0 20px #00ffff, 0 0 40px rgba(0,255,255,.5); transition:.2s; margin-top:6px;
+}
+.neon-btn:hover { transform:scale(1.06); background:#fff; box-shadow:0 0 30px #ff00ff; }
+.neon-btn.secondary { background:transparent; color:#00ffff; border:2px solid #00ffff; box-shadow:none; font-size:16px; padding:11px 28px; }
+.neon-btn.secondary:hover { background:rgba(0,255,255,.2); color:#fff; }
+.press-start { font-size:18px; color:#ffe600; text-shadow:0 0 8px #ffe600; animation:blink 1.2s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.35} }
+.controls-hint { font-size:14px; color:#888; letter-spacing:1px; }
+
+.stats-box { display:flex; flex-direction:column; gap:8px; width:min(340px,85vw); }
+.stat { display:flex; justify-content:space-between; padding:10px 16px; background:rgba(0,255,255,.08); border:1px solid rgba(0,255,255,.4); font-family:'Orbitron',monospace; }
+.stat.highlight { border-color:#ffe600; color:#ffe600; }
+.new-record { color:#ffe600; font-family:'Orbitron',monospace; text-shadow:0 0 12px #ffe600; animation:blink 1s infinite; }
+
+/* Touch controls - hidden on desktop, shown on touch / small screens */
+#touchControls { display:none; position:absolute; bottom:14px; left:0; right:0; z-index:25; justify-content:space-between; padding:0 14px; pointer-events:none; }
+.touch-left, .touch-right { display:flex; gap:10px; pointer-events:auto; }
+.touch-btn {
+  width:64px; height:64px; border-radius:50%; border:2px solid #00ffff;
+  background:rgba(15,15,35,.75); color:#fff; font-size:20px; font-weight:700;
+  box-shadow:0 0 14px rgba(0,255,255,.6); touch-action:none;
+}
+.touch-btn:active { background:#00ffff; color:#000; transform:scale(.92); }
+@media (pointer:coarse), (max-width:800px) {
+  #touchControls { display:flex; }
+  .neon-title { font-size:52px; }
+  .hud-item { font-size:15px; }
+}

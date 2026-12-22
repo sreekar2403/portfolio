@@ -2,6 +2,17 @@ const BASE = import.meta.env.BASE_URL || '/'
 
 export const LOCAL_BLOG_POSTS = [
   {
+    id: 'muse-glimmer-15-evaluation',
+    title: 'Muse Glimmer 1.5 on an 8 GB Laptop: 11/11 Correct, a 16,000-Token Thinking Tax, and Three Live Web Builds',
+    subtitle: 'Every detail from a 9.5-hour evaluation of Meta dense 28B Muse Glimmer 1.5 at INT4 on an RTX 4060: 11 prompt tests including four truncations where thinking consumed 93–99.9% of the budget and rescue turns that fixed them, a NEON Racer car game and LUMINA portfolio embedded as live playable demos, kanban board, and a 56-cell llama.cpp stress sweep showing speed flat at ~2.9 tok/s while advertised 1M context collapses to 0.44 tok/s.',
+    date: '2026-12-22',
+    tags: ['Local LLM', 'Meta', 'Muse Glimmer', 'Dense 28B', 'llama.cpp', 'LM Studio', 'Evaluation', 'Stress Testing'],
+    coverImage: `${BASE}blog/muse_glimmer_15/cover.png`,
+    coverImageAlt: 'Cover illustration for the Muse Glimmer 1.5 evaluation: a matte-black unbranded laptop on a dark desk with a violet neural mesh above it and a Meta infinity-loop mark',
+    readTime: '30 min',
+    category: 'Local model evaluation',
+  },
+  {
     id: 'inkling-2-mini-real-world-evaluation',
     title: 'I Put Inkling-2-Mini Through Real-World Tests: Coding, Reasoning, UI, and Business Analysis',
     subtitle: 'A qualitative, evidence-led evaluation of Inkling-2-Mini across seven tasks, from transaction safety and latency budgets to a 100-word constraint, with the gaps and corrections left in plain sight.',
@@ -164,6 +175,8 @@ export const BLOG_IMAGES = {
   qwen4_35b_lmstudio_settings: `${BASE}blog/qwen4_35b/lmstudio-settings.png`,
 
   nemotron_bolt_cover: `${BASE}blog/nemotron_bolt/cover.png`,
+
+  muse_glimmer_cover: `${BASE}blog/muse_glimmer_15/cover.png`,
 }
 
 export const BLOG_VIDEO = {

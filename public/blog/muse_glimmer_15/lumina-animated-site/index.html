@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUMINA — We Craft Digital Experiences</title>
+<meta name="description" content="LUMINA creative agency — design, development and strategy.">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+
+<!-- Loader -->
+<div id="loader" aria-hidden="true">
+  <div class="loader-half top"></div>
+  <div class="loader-half bottom"></div>
+  <div class="loader-logo">LUMINA<span>.</span></div>
+</div>
+
+<!-- Progress + Cursor -->
+<div id="progressBar"></div>
+<div id="cursor" aria-hidden="true"><span id="cursorLabel">VIEW</span></div>
+
+<!-- Nav -->
+<header>
+  <nav class="nav glass" aria-label="Main navigation">
+    <a href="#hero" class="logo">LUMINA<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Start a Project</a>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section id="hero" class="hero">
+    <canvas id="particles" aria-hidden="true"></canvas>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Creative Agency — Est. 2013</p>
+      <h1 class="hero-title">LUMINA</h1>
+      <p class="typewriter-wrap"><span id="typewriter"></span><span class="cursor-blink" aria-hidden="true">|</span></p>
+      <p class="hero-sub">Award-winning design, code &amp; strategy for brands that want to glow.</p>
+      <div class="hero-actions">
+        <a href="#work" class="btn btn-primary">See Our Work</a>
+        <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+      </div>
+    </div>
+    <a href="#about" class="scroll-indicator" aria-label="Scroll to explore">
+      <span class="mouse"><span class="wheel"></span></span>
+      <span>Scroll to Explore</span>
+    </a>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about section">
+    <div class="about-grid">
+      <div class="about-left">
+        <span class="big-number" data-parallax="0.5">01</span>
+        <div class="team-photo-wrap">
+          <img class="team-photo" src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&q=80" alt="LUMINA creative team collaborating in studio">
+        </div>
+      </div>
+      <div class="about-right">
+        <p class="section-label">About Us</p>
+        <h2>We turn ideas into <em>light.</em></h2>
+        <p class="reveal-text">LUMINA is an independent creative agency blending art direction, engineering and storytelling. We believe great digital products are not built — they are illuminated, one detail at a time.</p>
+        <p class="reveal-text">From startups to global brands, our multidisciplinary team crafts websites, products and campaigns that people remember. No templates. No shortcuts. Just craft.</p>
+        <p class="reveal-text">Based in Lisbon &amp; remote worldwide, we have shipped 150+ projects across 12 countries — and we are just getting started.</p>
+        <a href="#services" class="text-link">What we do →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="services section">
+    <p class="section-label">Services</p>
+    <h2>What we do best</h2>
+    <div class="cards">
+      <article class="service-card tilt" data-color="#22d3ee" style="--accent:#22d3ee">
+        <svg class="service-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path class="draw" d="M32 6 L56 20 L56 44 L32 58 L8 44 L8 20 Z"/><path class="draw" d="M8 20 L32 34 L56 20 M32 34 V58"/></svg>
+        <h3>Design</h3>
+        <p>Brand identity, UI/UX and motion design that feels effortless and looks unforgettable.</p>
+        <span class="card-num">/01</span>
+      </article>
+      <article class="service-card tilt" data-color="#e879f9" style="--accent:#e879f9">
+        <svg class="service-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path class="draw" d="M22 18 L10 32 L22 46 M42 18 L54 32 L42 46 M38 12 L26 52"/></svg>
+        <h3>Development</h3>
+        <p>Fast, accessible, hand-written code. Vanilla performance, modern frameworks when they earn it.</p>
+        <span class="card-num">/02</span>
+      </article>
+      <article class="service-card tilt" data-color="#facc15" style="--accent:#facc15">
+        <svg class="service-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path class="draw" d="M10 52 L24 34 L34 42 L54 14"/><path class="draw" d="M40 14 H54 V28"/></svg>
+        <h3>Strategy</h3>
+        <p>Research, positioning and roadmaps that align creativity with measurable business growth.</p>
+        <span class="card-num">/03</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work" class="work">
+    <div class="work-header"><p class="section-label">Selected Work</p><h2>Portfolio</h2><p class="work-hint">Scroll horizontally →</p></div>
+    <div class="gallery" id="gallery" tabindex="0" aria-label="Portfolio gallery">
+      <article class="project-card" data-cursor="view" style="--g1:#7c3aed;--g2:#06b6d4"><div class="project-inner"><span class="project-tag">Branding</span><h3>Nebula Coffee</h3><p>Identity &amp; e-commerce</p></div></article>
+      <article class="project-card" data-cursor="view" style="--g1:#db2777;--g2:#f59e0b"><div class="project-inner"><span class="project-tag">Web App</span><h3>Pulse Fitness</h3><p>Product design &amp; build</p></div></article>
+      <article class="project-card" data-cursor="view" style="--g1:#059669;--g2:#22d3ee"><div class="project-inner"><span class="project-tag">Campaign</span><h3>Terra Verde</h3><p>Launch campaign</p></div></article>
+      <article class="project-card" data-cursor="view" style="--g1:#ea580c;--g2:#7c3aed"><div class="project-inner"><span class="project-tag">E-commerce</span><h3>Atelier Noir</h3><p>Storefront redesign</p></div></article>
+      <article class="project-card" data-cursor="view" style="--g1:#2563eb;--g2:#e879f9"><div class="project-inner"><span class="project-tag">Platform</span><h3>Orbit SaaS</h3><p>Design system &amp; site</p></div></article>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats section" aria-label="Agency statistics">
+    <div class="stat"><span class="stat-icon">◆</span><span class="stat-num" data-target="150" data-suffix="+">0</span><p>Projects Delivered</p></div>
+    <div class="stat"><span class="stat-icon">★</span><span class="stat-num" data-target="98" data-suffix="%">0</span><p>Client Satisfaction</p></div>
+    <div class="stat"><span class="stat-icon">◷</span><span class="stat-num" data-target="12" data-suffix="">0</span><p>Years of Craft</p></div>
+    <div class="stat"><span class="stat-icon">✦</span><span class="stat-num" data-target="24" data-suffix="">0</span><p>Awards Won</p></div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="contact section">
+    <div class="contact-grid">
+      <div><p class="section-label">Contact</p><h2>Let's make something luminous.</h2><p>Tell us about your project. We reply within one business day.</p><p class="contact-email">hello@lumina.agency</p></div>
+      <form id="contactForm" novalidate>
+        <div class="field"><input id="name" type="text" required autocomplete="name"><label for="name">Your Name</label><span class="underline"></span></div>
+        <div class="field"><input id="email" type="email" required autocomplete="email"><label for="email">Email Address</label><span class="underline"></span></div>
+        <div class="field"><textarea id="message" rows="4" required></textarea><label for="message">Tell us about your project…</label><span class="underline"></span></div>
+        <button type="submit" id="submitBtn"><span class="btn-label">Send Message</span><span class="spinner" aria-hidden="true"></span><span class="checkmark" aria-hidden="true">✓</span><span class="ripple"></span></button>
+        <p id="successMsg" role="status">✓ Thank you! Your message is on its way — we'll be in touch soon.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER (sticky reveal) -->
+<div class="footer-sticky-wrap">
+  <footer>
+    <div class="footer-inner">
+      <a href="#hero" class="logo big">LUMINA<span>.</span></a>
+      <p>© 2026 LUMINA Creative Agency. Crafted with light &amp; code.</p>
+      <div class="socials">
+        <a href="#" aria-label="Instagram" class="social"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.9c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.9-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2Zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4Zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.4-10.5a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9Z"/></svg></a>
+        <a href="#" aria-label="X / Twitter" class="social"><svg viewBox="0 0 24 24"><path d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L1 2h6.4l4.4 5.9L18.9 2Zm-1.1 18h1.7L7.6 3.9H5.8L17.8 20Z"/></svg></a>
+        <a href="#" aria-label="LinkedIn" class="social"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V21h-4V9Z"/></svg></a>
+        <a href="#" aria-label="Dribbble" class="social"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm7.9 5.4a8.5 8.5 0 0 1-2.4 1.3c.1 1.2-.2 2.5-.9 3.7a8.6 8.6 0 0 1-3.4-1.6c.3-1.1.4-2.3.3-3.4a8.6 8.6 0 0 1 6.4.1ZM12 3.5c1.9 0 3.7.6 5.2 1.6-.2.4-.5.8-.8 1.1-1.9-.9-4.2-1.1-6.3-.5-.4-1-.9-1.9-1.5-2.7A8.5 8.5 0 0 1 12 3.5ZM6.6 5.2c.5.7 1 1.5 1.4 2.3-2.2.8-4 2.4-5.1 4.4A8.5 8.5 0 0 1 6.6 5.2ZM3.5 12c0-.6.1-1.2.2-1.8 1.2-2.2 3.2-3.9 5.6-4.7.5.9 1 1.8 1.4 2.7-2.3.7-4.2 2.3-5.4 4.5-.1-.9-.2-1.8-.2-2.7Zm8.5 8.5c-1.9 0-3.7-.6-5.2-1.6.2-.4.5-.8.8-1.1 1.9.9 4.2 1.1 6.3.5.4 1 .9 1.9 1.5 2.7A8.5 8.5 0 0 1 12 20.5Zm3.4-2.2c-.5-.7-1-1.5-1.4-2.3 2.2-.8 4-2.4 5.1-4.4a8.5 8.5 0 0 1-3.7 6.7Zm1.9-3.4c-.1.6-.2 1.2-.2 1.8-1.2 2.2-3.2 3.9-5.6 4.7-.5-.9-1-1.8-1.4-2.7 2.3-.7 4.2-2.3 5.4-4.5.1.9.2 1.8.2 2.7Z"/></svg></a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script src="js/scrollAnimations.js"></script>
+<script src="js/interactions.js"></script>
+</body>
+</html>

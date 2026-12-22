@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>NEON RACER</title>
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+  <div id="game-container">
+    <canvas id="gameCanvas" width="800" height="600"></canvas>
+
+    <!-- HUD -->
+    <div id="hud" class="hidden">
+      <div id="hud-left">
+        <div class="hud-item">SCORE: <span id="hudScore">0</span></div>
+        <div class="hud-item small">HIGH: <span id="hudHighScore">0</span></div>
+        <div id="hudLives">❤️❤️❤️</div>
+      </div>
+      <div id="hud-center">
+        <div class="hud-item">DISTANCE: <span id="hudDistance">0</span> m</div>
+        <div class="hud-item small">TIME: <span id="hudTime">0:00</span> &nbsp;|&nbsp; PASSED: <span id="hudPassed">0</span></div>
+      </div>
+      <div id="hud-right">
+        <button id="pauseBtn" class="icon-btn" title="Pause (P)">⏸️</button>
+        <button id="muteBtn" class="icon-btn" title="Mute (M)">🔊</button>
+      </div>
+    </div>
+
+    <div id="fpsCounter" class="hidden">FPS: 60</div>
+    <div id="difficultyBadge" class="hidden">NORMAL</div>
+
+    <!-- START SCREEN -->
+    <div id="startScreen" class="screen">
+      <h1 class="neon-title">NEON<br>RACER</h1>
+      <p class="subtitle">3-LANE ARCADE RACING</p>
+      <p class="high-score-display">HIGH SCORE: <span id="startHighScore">0</span></p>
+
+      <div class="difficulty-selector">
+        <p>SELECT DIFFICULTY</p>
+        <div class="difficulty-buttons">
+          <button class="difficulty-btn" data-difficulty="easy">EASY</button>
+          <button class="difficulty-btn active" data-difficulty="normal">NORMAL</button>
+          <button class="difficulty-btn" data-difficulty="hard">HARD</button>
+        </div>
+      </div>
+
+      <button id="startBtn" class="neon-btn">▶ START RACE</button>
+      <p class="press-start">Press <b>SPACE</b> or Tap to Start</p>
+      <p class="controls-hint">⌨️ Arrow Keys / WASD &nbsp;•&nbsp; P = Pause &nbsp;•&nbsp; F = FPS &nbsp;•&nbsp; M = Mute</p>
+    </div>
+
+    <!-- PAUSE SCREEN -->
+    <div id="pauseScreen" class="screen hidden">
+      <h2 class="neon-title small">PAUSED</h2>
+      <p>Take a breath, racer.</p>
+      <button id="resumeBtn" class="neon-btn">▶ RESUME</button>
+      <button id="restartBtn" class="neon-btn secondary">↻ RESTART</button>
+      <button id="quitBtn" class="neon-btn secondary">🏠 QUIT TO MENU</button>
+    </div>
+
+    <!-- GAME OVER SCREEN -->
+    <div id="gameOverScreen" class="screen hidden">
+      <h2 class="neon-title small game-over">GAME OVER</h2>
+      <div class="stats-box">
+        <div class="stat"><span>FINAL SCORE</span><b id="finalScore">0</b></div>
+        <div class="stat"><span>DISTANCE</span><b id="finalDistance">0 m</b></div>
+        <div class="stat"><span>CARS PASSED</span><b id="finalCars">0</b></div>
+        <div class="stat"><span>TIME</span><b id="finalTime">0:00</b></div>
+        <div class="stat highlight"><span>HIGH SCORE</span><b id="finalHighScore">0</b></div>
+      </div>
+      <p id="newRecord" class="new-record hidden">🏆 NEW HIGH SCORE! 🏆</p>
+      <button id="tryAgainBtn" class="neon-btn">↻ TRY AGAIN</button>
+      <p class="press-start">Press <b>SPACE</b> to restart</p>
+    </div>
+
+    <!-- TOUCH CONTROLS -->
+    <div id="touchControls">
+      <div class="touch-left">
+        <button id="btnLeft" class="touch-btn">◀</button>
+        <button id="btnRight" class="touch-btn">▶</button>
+      </div>
+      <div class="touch-right">
+        <button id="btnUp" class="touch-btn">▲ GAS</button>
+        <button id="btnDown" class="touch-btn">▼ BRAKE</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/game.js"></script>
+</body>
+</html>

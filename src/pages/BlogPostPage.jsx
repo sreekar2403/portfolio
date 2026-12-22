@@ -16,6 +16,7 @@ import Inkling2MiniBlogContent from './Inkling2MiniBlogContent'
 import Qwen4BlogContent from './Qwen4BlogContent'
 import MiniCPMBlogContent from './MiniCPMBlogContent'
 import MiniCPMVsNemotronBoltContent from './MiniCPMVsNemotronBoltContent'
+import MuseGlimmerBlogContent from './MuseGlimmerBlogContent'
 
 /* ─── Lightbox ─── */
 function Lightbox({ images, currentIndex, onClose, onPrev, onNext }) {
@@ -628,6 +629,7 @@ export default function BlogPostPage() {
   const isNemotronBoltPost = resolvedSlug === 'nemotron-3.5-bolt-q8-vs-bf16'
   const isMiniCPMPost = resolvedSlug === 'minicpm5-15b-a2.5b-evaluation'
   const isMiniCPMVsNemotronPost = resolvedSlug === 'minicpm-vs-nemotron-bolt'
+  const isMuseGlimmerPost = resolvedSlug === 'muse-glimmer-15-evaluation'
 
   // All clickable images for lightbox
   const allImages = useMemo(() => [
@@ -736,6 +738,8 @@ export default function BlogPostPage() {
           <MiniCPMBlogContent />
         ) : isMiniCPMVsNemotronPost ? (
           <MiniCPMVsNemotronBoltContent />
+        ) : isMuseGlimmerPost ? (
+          <MuseGlimmerBlogContent />
         ) : (
           <QwenVsNemotronContent onImageClick={openLightbox} />
         )}
